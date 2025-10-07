@@ -82,9 +82,9 @@ class ZhuyinPinyin {
             "ㄧㄠ": "iao", "ㄨㄟ": "ui"
             }', true);
 
-        // 'y' and 'w' is not included because '一' and 'ㄨ' are already
+        // 'y' and 'w' is not included because 'ㄧ' and 'ㄨ' are already
         // mapped to 'i' and 'u'
-        // "一": "y", "ㄨ": "w",
+        // "ㄧ": "y", "ㄨ": "w",
 
         $this->pinyin_tones = [
             ["a", "ā", "á", "ǎ", "à"],
