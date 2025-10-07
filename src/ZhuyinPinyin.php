@@ -291,15 +291,14 @@ class ZhuyinPinyin {
      */
     private function _encodePinyin($consonant, $rhymes, $tone)
     {
-        $arr_consonant = $this->splitString($consonant);
-        $arr_rhymes    = $this->splitString($rhymes);
-
         //echo $consonant .'.'. $rhymes .'.'. $tone;
         // rhymes could not be empty and the maximum value of tone is 4
         if (mb_strlen($rhymes) == 0 or $tone > 4) {
-
             return '';
         }
+
+        $arr_consonant = $this->splitString($consonant);
+        $arr_rhymes    = $this->splitString($rhymes);
 
         if (mb_strlen($consonant) > 0) {
             // is it an valid consonant?
