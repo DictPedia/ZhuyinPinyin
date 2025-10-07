@@ -608,7 +608,7 @@ class ZhuyinPinyin {
         $i = 0;
         foreach ($s_splited as $ch) {
             // if the character is consonant or rhymes
-            if (!empty($this->map_z2p[$ch])) {
+            if (isset($this->map_z2p[$ch])) {
 
                 $ok = $this->map_z2p[$ch];
                 // if it is the 1st character and it is consonant
