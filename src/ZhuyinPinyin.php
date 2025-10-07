@@ -568,7 +568,7 @@ class ZhuyinPinyin {
 
 
     // encodeZhuyin encode the input string into Zhuyin
-    // for example: encodeZhuyin("min2") outputs 'ㄇ一ㄣˊ'
+    // for example: encodeZhuyin("min2") outputs 'ㄇㄧㄣˊ'
     // return an empty string in case an error
     /**
      * @param $s
@@ -591,7 +591,7 @@ class ZhuyinPinyin {
      * @return array
      *
      * decodeZhuyin decode the input string into consonant, rhymes and tone
-     * for example: decodeZhuyin("ㄇ一ㄣˊ") outputs 'm','in' and 2
+     * for example: decodeZhuyin("ㄇㄧㄣˊ") outputs 'm','in' and 2
      * return an empty rhymes in case an error
      */
     private function _decodeZhuyin($s)
@@ -697,7 +697,7 @@ class ZhuyinPinyin {
      * @return string
      *
      * decodePinyin decode the input Zhuyin
-     * for example: decodeZhuyin("ㄇ一ㄣˊ") outputs 'min2'
+     * for example: decodeZhuyin("ㄇㄧㄣˊ") outputs 'min2'
      * return an empty string in case an error
      */
     public function decodeZhuyin($s) {
