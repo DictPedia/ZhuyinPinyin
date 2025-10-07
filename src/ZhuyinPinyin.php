@@ -563,7 +563,7 @@ class ZhuyinPinyin {
             unset($ok);
         }
 
-        echo 'x:' . $tone . "\n";
+        // echo 'x:' . $tone . "\n";
 
         return $consonant . $rhymes . $this->zhuyin_tones[$tone];
     }
