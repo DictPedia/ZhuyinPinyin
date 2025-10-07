@@ -237,7 +237,7 @@ class ZhuyinPinyin {
 
         $i = 0;
 
-        for (; $i < mb_strlen($s); $i++) {
+        for (; $i < $s_len; $i++) {
             $c = $ss[$i];
 
             if (!$this->isConsonant($c)) {
@@ -251,7 +251,7 @@ class ZhuyinPinyin {
             $consonant = $s[0];
         }
 
-        for (; $i < mb_strlen($s); $i++) {
+        for (; $i < $s_len; $i++) {
             $c = $ss[$i];
 
             if ($c < 'a' or $c > 'z') {
@@ -259,14 +259,15 @@ class ZhuyinPinyin {
             }
         }
 
-        $rhymes = substr($s, mb_strlen($consonant), $i - mb_strlen($consonant));
+        $con_len = mb_strlen($consonant);
+        $rhymes = substr($s, $con_len, $i - $con_len);
 
         // rhymes could not be empty, and the length of tone is at most 1
-        if (mb_strlen($rhymes) == 0 or (mb_strlen($s) - $i > 2)) {
+        if (mb_strlen($rhymes) == 0 or ($s_len - $i > 2)) {
             return ['', '', 0];
         }
 
-        if ($i < mb_strlen($s)) {
+        if ($i < $s_len) {
             $tone = str_replace('0', '', $ss[$i]);
 
             if ($tone < 0 or $tone > 4) {
