@@ -10,7 +10,9 @@
  * 
  */
  
-namespace DictPedia; 
+namespace DictPedia;
+
+use Exception;
 
 class ZhuyinPinyin {
 
@@ -517,12 +519,10 @@ class ZhuyinPinyin {
             }
         }
 
-        // the special cases for 'Zheng3 Ti3 Ren4 Du2'
+        // the special cases for 'Zheng3 Ti3 Ren4 Du2' (整体认读)
 
         if ($rhymes == 'i') {
-            if ($consonant == 'zh' or $consonant == 'ch' or $consonant == 'sh' or
-                $consonant == 'r'  or $consonant == 'z'  or $consonant == 'c'  or
-                $consonant == 's'  or $consonant == 'y') {
+            if (in_array($consonant, ['zh', 'ch', 'sh', 'r', 'z', 'c', 's', 'y'])) {
                 $rhymes = '';
             }
         } else if ($consonant == 'w') {
@@ -530,8 +530,10 @@ class ZhuyinPinyin {
                 $consonant = '';
             }
         } else if ($consonant == 'y') {
-            if ($rhymes == 'v'   or $rhymes == 'e'   or $rhymes == 've' or $rhymes == 'in' or
-                $rhymes == 'van' or $rhymes == 'ing' or $rhymes == 'vn') {
+             if (in_array($rhymes, ['e', 'ong', 'v', 've', 'in', 'van', 'ing', 'vn'])) {
+                 if (in_array($rhymes, ['e', 'ong'])) {
+                    $rhymes = "i" + $rhymes;
+                }
                 $consonant = '';
             }
         }
@@ -645,9 +647,7 @@ class ZhuyinPinyin {
 
         if (mb_strlen($rhymes) == 0) {
             // if it is 'Zheng3 Ti3 Ren4 Du2', the rhymes should be 'i'
-            if ($consonant == 'zh' or $consonant == 'ch' or $consonant == 'sh' or
-                $consonant == 'r'  or $consonant == 'z'  or $consonant == 'c'  or
-                $consonant == 's') {
+            if (in_array($consonant, ['zh', 'ch', 'sh', 'r', 'z', 'c', 's'])) {
                 $rhymes = 'i';
             }
 
@@ -671,10 +671,8 @@ class ZhuyinPinyin {
             //         remove leading 'i' and set consonant to 'y',
             // last:   check for the very special case,
             //         'ong' need to be converted to 'weng'
-            if ($rhymes == 'i'   or $rhymes == 'v'  or $rhymes == 'e'   or
-                $rhymes == 've'  or $rhymes == 'in' or $rhymes == 'van' or
-                $rhymes == 'ing' or $rhymes == 'vn') {
-                $consonant = 'y';
+            if (in_array($rhymes, ['i', 'v', 'e', 've', 'in', 'van', 'ing', 'vn'])) {
+                 $consonant = 'y';
             } else if ($rhymes == 'u') {
                 $consonant = 'w';
             } else if ($rhymes[0] == 'u') {
